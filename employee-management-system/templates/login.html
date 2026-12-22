@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="login-wrap">
+  <div class="login-card">
+    <div class="eyebrow">EMPLOYEE ADMINISTRATION</div>
+    <h1>Welcome back</h1><p class="muted">Sign in to manage your team.</p>
+    <form method="post">
+      <label>Username<input name="username" required autocomplete="username" placeholder="Enter username"></label>
+      <label>Password<input type="password" name="password" required autocomplete="current-password" placeholder="Enter password"></label>
+      <button class="btn primary full" type="submit">Sign in</button>
+    </form>
+    <p class="hint">Demo: <b>admin</b> / <b>admin123</b></p>
+  </div>
+</section>
+{% endblock %}

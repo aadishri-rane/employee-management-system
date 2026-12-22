@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<div class="form-heading"><a class="back" href="{{ url_for('dashboard') }}">← Back to dashboard</a><div class="eyebrow">EMPLOYEE RECORD</div><h1>{{ page_title }}</h1><p class="muted">Enter the employee information below.</p></div>
+<section class="panel form-panel">
+<form method="post" class="employee-form">
+  <label>Full name<input name="name" required maxlength="100" value="{{ employee.name if employee else '' }}" placeholder="e.g. Aditi Sharma"></label>
+  <label>Email address<input type="email" name="email" required maxlength="120" value="{{ employee.email if employee else '' }}" placeholder="name@company.com"></label>
+  <label>Department<select name="department" required>{% for d in ['Engineering','Human Resources','Finance','Marketing','Sales','Operations','IT'] %}<option value="{{ d }}" {% if employee and employee.department == d %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></label>
+  <label>Job title<input name="job_title" required maxlength="100" value="{{ employee.job_title if employee else '' }}" placeholder="e.g. Software Engineer"></label>
+  <label>Annual salary (INR)<input type="number" name="salary" min="0" step="0.01" required value="{{ employee.salary if employee else '500000' }}"></label>
+  <label>Date joined<input type="date" name="date_joined" required value="{{ employee.date_joined.strftime('%Y-%m-%d') if employee else '' }}"></label>
+  <div class="form-actions"><a class="btn ghost" href="{{ url_for('dashboard') }}">Cancel</a><button class="btn primary" type="submit">Save employee</button></div>
+</form>
+</section>
+{% endblock %}
