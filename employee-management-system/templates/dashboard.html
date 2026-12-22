@@ -25,7 +25,7 @@
         <td><div class="person"><div class="avatar">{{ emp.name[:1]|upper }}</div><div><b>{{ emp.name }}</b><small>{{ emp.email }}</small></div></div></td>
         <td><span class="dept">{{ emp.department }}</span></td><td>{{ emp.job_title }}</td>
         <td>₹{{ "{:,.2f}".format(emp.salary|float) }}</td><td>{{ emp.date_joined.strftime('%d %b %Y') }}</td>
-        <td><div class="actions"><a href="{{ url_for('edit_employee', employee_id=emp.id) }}">Edit</a><form method="post" action="{{ url_for('delete_employee', employee_id=emp.id) }}" onsubmit="return confirm('Delete this employee?')"><button class="link danger" type="submit">Delete</button></form></div></td>
+        <td><div class="actions"><a href="{{ url_for('edit_employee', employee_id=emp.id) }}">Edit</a><form class="delete-form" method="post" action="{{ url_for('delete_employee', employee_id=emp.id) }}"> ><button class="link danger" type="submit">Delete</button></form></div></td>
       </tr>
     {% else %}<tr><td colspan="6" class="empty">No employees found. Add your first employee to get started.</td></tr>{% endfor %}
     </tbody>
